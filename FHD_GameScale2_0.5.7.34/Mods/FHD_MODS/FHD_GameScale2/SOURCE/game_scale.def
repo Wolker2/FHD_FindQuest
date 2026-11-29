@@ -1,4 +1,0 @@
-LIBRARY FHD_GameScale2.XenoPlugin.dll
-EXPORTS
-    XenoPlugin_Query
-    XenoPlugin_Initialize
