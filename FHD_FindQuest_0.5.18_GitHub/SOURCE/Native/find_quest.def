@@ -1,0 +1,7 @@
+LIBRARY FHDFindQuest.dll
+EXPORTS
+FHDFindQuest_Init
+FHDFindQuest_Probe
+FHDFindQuest_Reward
+FHDFindQuest_Target
+FHDFindQuest_SyncPos

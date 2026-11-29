@@ -1,0 +1,344 @@
+Help ^{
+    FHDFindQuest=Доступные сейчас задания в открытых системах до 35 парсеков
+    FHDFindQuestTarget=ЛКМ: показать конечный пункт задания на галактической карте. Метка исчезнет после закрытия карты.
+}
+Script ^{
+    FHDFindQuest ^{
+        ClearMark ^{
+            00=InterfaceState('Galaxy','FHDFindQuestMark',-1);
+            01=InterfacePos('Galaxy','FHDFindQuestMark',0,0,0);
+        }
+        Fill ^{
+            000=int menu=ShipFindCustomShipInfoByType(Player(),'FHDFindQuestMenu');
+            001=if(menu<0){CloseCustomForm();exit;}
+            002=float scale=min(1.0,min((GetGameOptions('ResolutionX')-16)/1003.0,(GetGameOptions('ResolutionY')-16)/711.0));
+            003=if(scale<0.85)CustomInterfaceText('Title','ЗАДАНИЯ ПРАВИТЕЛЬСТВ');else CustomInterfaceText('Title','ПРАВИТЕЛЬСТВЕННЫЕ ЗАДАНИЯ');
+            004=CustomInterfaceText('HeadSystem','Система');
+            005=CustomInterfaceText('HeadDistance','Парсеки');
+            006=CustomInterfaceText('HeadPlanet','Планета');
+            007=CustomInterfaceText('HeadType','Тип');
+            008=CustomInterfaceText('HeadReward','Награда');
+            009=CustomInterfaceText('HeadChecked','Метка (ЛКМ)');
+            010=CustomInterfaceText('Hint','Голубые пункты назначения (>) открывают карту по ЛКМ. Метка исчезает после закрытия карты.');
+            011=int visible=ShipCustomShipInfoData(Player(),menu,1);
+            012=int page=ShipCustomShipInfoData(Player(),menu,2);
+            013=int pages=ShipCustomShipInfoData(Player(),menu,3);
+            014=str pageRows=ShipCustomShipInfoTextData(Player(),menu,1);
+            015=CustomInterfaceText('Page','Страница '+(page+1)+' / '+pages+'   -   '+ShipCustomShipInfoTextData(Player(),menu,2));
+            016=if(page<1)CustomInterfaceState('Prev',2);
+            017=if(page+1>=pages)CustomInterfaceState('Next',2);
+            018=str curRow='';str curSys='';str curDst='';int canMark=0;
+            019=CustomInterfaceState('Row0',0<visible);
+            020=if(0<visible)
+            021={
+            022=curRow=GetParFromString(pageRows,'\n',0,0);
+            023=curSys=GetParFromString(curRow,'|',0,1);
+            024=curDst=GetParFromString(curRow,'|',4,1);
+            025=canMark=(curSys!='-' && curDst!='-' && curDst!='Не определено');
+            026=CustomInterfaceState('Choose0',canMark);
+            027=CustomInterfaceState('TargetClick0',canMark);
+            028=CustomInterfaceText('Row0System',curSys);
+            029=CustomInterfaceText('Row0Planet',GetParFromString(curRow,'|',1,1));
+            030=CustomInterfaceText('Row0Type',GetParFromString(curRow,'|',2,1));
+            031=CustomInterfaceText('Row0Reward',GetParFromString(curRow,'|',3,1));
+            032=if(canMark)CustomInterfaceText('Row0Checked','> '+curDst);else CustomInterfaceText('Row0Checked',curDst);
+            033=CustomInterfaceText('Row0Distance',GetParFromString(curRow,'|',5,1));
+            034=}
+            035=CustomInterfaceState('Row1',1<visible);
+            036=if(1<visible)
+            037={
+            038=curRow=GetParFromString(pageRows,'\n',1,0);
+            039=curSys=GetParFromString(curRow,'|',0,1);
+            040=curDst=GetParFromString(curRow,'|',4,1);
+            041=canMark=(curSys!='-' && curDst!='-' && curDst!='Не определено');
+            042=CustomInterfaceState('Choose1',canMark);
+            043=CustomInterfaceState('TargetClick1',canMark);
+            044=CustomInterfaceText('Row1System',curSys);
+            045=CustomInterfaceText('Row1Planet',GetParFromString(curRow,'|',1,1));
+            046=CustomInterfaceText('Row1Type',GetParFromString(curRow,'|',2,1));
+            047=CustomInterfaceText('Row1Reward',GetParFromString(curRow,'|',3,1));
+            048=if(canMark)CustomInterfaceText('Row1Checked','> '+curDst);else CustomInterfaceText('Row1Checked',curDst);
+            049=CustomInterfaceText('Row1Distance',GetParFromString(curRow,'|',5,1));
+            050=}
+            051=CustomInterfaceState('Row2',2<visible);
+            052=if(2<visible)
+            053={
+            054=curRow=GetParFromString(pageRows,'\n',2,0);
+            055=curSys=GetParFromString(curRow,'|',0,1);
+            056=curDst=GetParFromString(curRow,'|',4,1);
+            057=canMark=(curSys!='-' && curDst!='-' && curDst!='Не определено');
+            058=CustomInterfaceState('Choose2',canMark);
+            059=CustomInterfaceState('TargetClick2',canMark);
+            060=CustomInterfaceText('Row2System',curSys);
+            061=CustomInterfaceText('Row2Planet',GetParFromString(curRow,'|',1,1));
+            062=CustomInterfaceText('Row2Type',GetParFromString(curRow,'|',2,1));
+            063=CustomInterfaceText('Row2Reward',GetParFromString(curRow,'|',3,1));
+            064=if(canMark)CustomInterfaceText('Row2Checked','> '+curDst);else CustomInterfaceText('Row2Checked',curDst);
+            065=CustomInterfaceText('Row2Distance',GetParFromString(curRow,'|',5,1));
+            066=}
+            067=CustomInterfaceState('Row3',3<visible);
+            068=if(3<visible)
+            069={
+            070=curRow=GetParFromString(pageRows,'\n',3,0);
+            071=curSys=GetParFromString(curRow,'|',0,1);
+            072=curDst=GetParFromString(curRow,'|',4,1);
+            073=canMark=(curSys!='-' && curDst!='-' && curDst!='Не определено');
+            074=CustomInterfaceState('Choose3',canMark);
+            075=CustomInterfaceState('TargetClick3',canMark);
+            076=CustomInterfaceText('Row3System',curSys);
+            077=CustomInterfaceText('Row3Planet',GetParFromString(curRow,'|',1,1));
+            078=CustomInterfaceText('Row3Type',GetParFromString(curRow,'|',2,1));
+            079=CustomInterfaceText('Row3Reward',GetParFromString(curRow,'|',3,1));
+            080=if(canMark)CustomInterfaceText('Row3Checked','> '+curDst);else CustomInterfaceText('Row3Checked',curDst);
+            081=CustomInterfaceText('Row3Distance',GetParFromString(curRow,'|',5,1));
+            082=}
+            083=CustomInterfaceState('Row4',4<visible);
+            084=if(4<visible)
+            085={
+            086=curRow=GetParFromString(pageRows,'\n',4,0);
+            087=curSys=GetParFromString(curRow,'|',0,1);
+            088=curDst=GetParFromString(curRow,'|',4,1);
+            089=canMark=(curSys!='-' && curDst!='-' && curDst!='Не определено');
+            090=CustomInterfaceState('Choose4',canMark);
+            091=CustomInterfaceState('TargetClick4',canMark);
+            092=CustomInterfaceText('Row4System',curSys);
+            093=CustomInterfaceText('Row4Planet',GetParFromString(curRow,'|',1,1));
+            094=CustomInterfaceText('Row4Type',GetParFromString(curRow,'|',2,1));
+            095=CustomInterfaceText('Row4Reward',GetParFromString(curRow,'|',3,1));
+            096=if(canMark)CustomInterfaceText('Row4Checked','> '+curDst);else CustomInterfaceText('Row4Checked',curDst);
+            097=CustomInterfaceText('Row4Distance',GetParFromString(curRow,'|',5,1));
+            098=}
+            099=CustomInterfaceState('Row5',5<visible);
+            100=if(5<visible)
+            101={
+            102=curRow=GetParFromString(pageRows,'\n',5,0);
+            103=curSys=GetParFromString(curRow,'|',0,1);
+            104=curDst=GetParFromString(curRow,'|',4,1);
+            105=canMark=(curSys!='-' && curDst!='-' && curDst!='Не определено');
+            106=CustomInterfaceState('Choose5',canMark);
+            107=CustomInterfaceState('TargetClick5',canMark);
+            108=CustomInterfaceText('Row5System',curSys);
+            109=CustomInterfaceText('Row5Planet',GetParFromString(curRow,'|',1,1));
+            110=CustomInterfaceText('Row5Type',GetParFromString(curRow,'|',2,1));
+            111=CustomInterfaceText('Row5Reward',GetParFromString(curRow,'|',3,1));
+            112=if(canMark)CustomInterfaceText('Row5Checked','> '+curDst);else CustomInterfaceText('Row5Checked',curDst);
+            113=CustomInterfaceText('Row5Distance',GetParFromString(curRow,'|',5,1));
+            114=}
+            115=CustomInterfaceState('Row6',6<visible);
+            116=if(6<visible)
+            117={
+            118=curRow=GetParFromString(pageRows,'\n',6,0);
+            119=curSys=GetParFromString(curRow,'|',0,1);
+            120=curDst=GetParFromString(curRow,'|',4,1);
+            121=canMark=(curSys!='-' && curDst!='-' && curDst!='Не определено');
+            122=CustomInterfaceState('Choose6',canMark);
+            123=CustomInterfaceState('TargetClick6',canMark);
+            124=CustomInterfaceText('Row6System',curSys);
+            125=CustomInterfaceText('Row6Planet',GetParFromString(curRow,'|',1,1));
+            126=CustomInterfaceText('Row6Type',GetParFromString(curRow,'|',2,1));
+            127=CustomInterfaceText('Row6Reward',GetParFromString(curRow,'|',3,1));
+            128=if(canMark)CustomInterfaceText('Row6Checked','> '+curDst);else CustomInterfaceText('Row6Checked',curDst);
+            129=CustomInterfaceText('Row6Distance',GetParFromString(curRow,'|',5,1));
+            130=}
+            131=CustomInterfaceState('Row7',7<visible);
+            132=if(7<visible)
+            133={
+            134=curRow=GetParFromString(pageRows,'\n',7,0);
+            135=curSys=GetParFromString(curRow,'|',0,1);
+            136=curDst=GetParFromString(curRow,'|',4,1);
+            137=canMark=(curSys!='-' && curDst!='-' && curDst!='Не определено');
+            138=CustomInterfaceState('Choose7',canMark);
+            139=CustomInterfaceState('TargetClick7',canMark);
+            140=CustomInterfaceText('Row7System',curSys);
+            141=CustomInterfaceText('Row7Planet',GetParFromString(curRow,'|',1,1));
+            142=CustomInterfaceText('Row7Type',GetParFromString(curRow,'|',2,1));
+            143=CustomInterfaceText('Row7Reward',GetParFromString(curRow,'|',3,1));
+            144=if(canMark)CustomInterfaceText('Row7Checked','> '+curDst);else CustomInterfaceText('Row7Checked',curDst);
+            145=CustomInterfaceText('Row7Distance',GetParFromString(curRow,'|',5,1));
+            146=}
+            147=CustomInterfaceState('Row8',8<visible);
+            148=if(8<visible)
+            149={
+            150=curRow=GetParFromString(pageRows,'\n',8,0);
+            151=curSys=GetParFromString(curRow,'|',0,1);
+            152=curDst=GetParFromString(curRow,'|',4,1);
+            153=canMark=(curSys!='-' && curDst!='-' && curDst!='Не определено');
+            154=CustomInterfaceState('Choose8',canMark);
+            155=CustomInterfaceState('TargetClick8',canMark);
+            156=CustomInterfaceText('Row8System',curSys);
+            157=CustomInterfaceText('Row8Planet',GetParFromString(curRow,'|',1,1));
+            158=CustomInterfaceText('Row8Type',GetParFromString(curRow,'|',2,1));
+            159=CustomInterfaceText('Row8Reward',GetParFromString(curRow,'|',3,1));
+            160=if(canMark)CustomInterfaceText('Row8Checked','> '+curDst);else CustomInterfaceText('Row8Checked',curDst);
+            161=CustomInterfaceText('Row8Distance',GetParFromString(curRow,'|',5,1));
+            162=}
+            163=CustomInterfaceState('Row9',9<visible);
+            164=if(9<visible)
+            165={
+            166=curRow=GetParFromString(pageRows,'\n',9,0);
+            167=curSys=GetParFromString(curRow,'|',0,1);
+            168=curDst=GetParFromString(curRow,'|',4,1);
+            169=canMark=(curSys!='-' && curDst!='-' && curDst!='Не определено');
+            170=CustomInterfaceState('Choose9',canMark);
+            171=CustomInterfaceState('TargetClick9',canMark);
+            172=CustomInterfaceText('Row9System',curSys);
+            173=CustomInterfaceText('Row9Planet',GetParFromString(curRow,'|',1,1));
+            174=CustomInterfaceText('Row9Type',GetParFromString(curRow,'|',2,1));
+            175=CustomInterfaceText('Row9Reward',GetParFromString(curRow,'|',3,1));
+            176=if(canMark)CustomInterfaceText('Row9Checked','> '+curDst);else CustomInterfaceText('Row9Checked',curDst);
+            177=CustomInterfaceText('Row9Distance',GetParFromString(curRow,'|',5,1));
+            178=}
+            179=CustomInterfaceState('Row10',10<visible);
+            180=if(10<visible)
+            181={
+            182=curRow=GetParFromString(pageRows,'\n',10,0);
+            183=curSys=GetParFromString(curRow,'|',0,1);
+            184=curDst=GetParFromString(curRow,'|',4,1);
+            185=canMark=(curSys!='-' && curDst!='-' && curDst!='Не определено');
+            186=CustomInterfaceState('Choose10',canMark);
+            187=CustomInterfaceState('TargetClick10',canMark);
+            188=CustomInterfaceText('Row10System',curSys);
+            189=CustomInterfaceText('Row10Planet',GetParFromString(curRow,'|',1,1));
+            190=CustomInterfaceText('Row10Type',GetParFromString(curRow,'|',2,1));
+            191=CustomInterfaceText('Row10Reward',GetParFromString(curRow,'|',3,1));
+            192=if(canMark)CustomInterfaceText('Row10Checked','> '+curDst);else CustomInterfaceText('Row10Checked',curDst);
+            193=CustomInterfaceText('Row10Distance',GetParFromString(curRow,'|',5,1));
+            194=}
+            195=CustomInterfaceState('Row11',11<visible);
+            196=if(11<visible)
+            197={
+            198=curRow=GetParFromString(pageRows,'\n',11,0);
+            199=curSys=GetParFromString(curRow,'|',0,1);
+            200=curDst=GetParFromString(curRow,'|',4,1);
+            201=canMark=(curSys!='-' && curDst!='-' && curDst!='Не определено');
+            202=CustomInterfaceState('Choose11',canMark);
+            203=CustomInterfaceState('TargetClick11',canMark);
+            204=CustomInterfaceText('Row11System',curSys);
+            205=CustomInterfaceText('Row11Planet',GetParFromString(curRow,'|',1,1));
+            206=CustomInterfaceText('Row11Type',GetParFromString(curRow,'|',2,1));
+            207=CustomInterfaceText('Row11Reward',GetParFromString(curRow,'|',3,1));
+            208=if(canMark)CustomInterfaceText('Row11Checked','> '+curDst);else CustomInterfaceText('Row11Checked',curDst);
+            209=CustomInterfaceText('Row11Distance',GetParFromString(curRow,'|',5,1));
+            210=}
+        }
+        Open ^{
+            000=ExecuteCodeFromString(GenerateCodeStringFromBlock('Script.FHDFindQuest.SyncPos'));
+            001=unknown init=ImportedFunction('FHDFindQuestNative','Init');
+            002=int initResult=init();
+            003=unknown probe=ImportedFunction('FHDFindQuestNative','Probe');
+            004=unknown rewardFn=ImportedFunction('FHDFindQuestNative','Reward');
+            005=unknown targetFn=ImportedFunction('FHDFindQuestNative','Target');
+            006=unknown rows=newarray(1);rows[0]='';
+            007=unknown planets=newarray(1);planets[0]=0;unknown current=newarray(1);current[0]=0;unknown targetStars=newarray(1);targetStars[0]=0;
+            008=int count=0;int unavailable=(initResult!=0);
+            009=dword playerStar=ShipStar(Player());if(!playerStar){unavailable=1;initResult=-1;}
+            010=for(int s=0;initResult==0 && s<GalaxyStars();s=s+1)
+            011={
+            012=dword star=GalaxyStar(s);if(!star)continue;
+            013=if(star!=playerStar && !SectorVisible(StarToCon(star)))continue;
+            014=if(StarOwner(star)!=0)continue;
+            015=int distance=0;if(star!=playerStar)distance=round(sqrt(Dist2Star(playerStar,star)));if(distance>35)continue;
+            016=for(int p=0;p<StarPlanets(star);p=p+1)
+            017={
+            018=dword planet=StarPlanets(star,p);if(!planet)continue;
+            019=int owner=PlanetOwner(planet);if(owner>4 && owner!=7)continue;
+            020=int kind=probe(planet);
+            021=if(kind==-2){unavailable=1;initResult=-2;break;}
+            022=if(kind<0 || kind>5)continue;
+            023=str type='Квест';
+            024=if(kind==0)type='Доставка';
+            025=if(kind==1)type='Уничтожить';
+            026=if(kind==3 || kind==4)type='Охрана';
+            027=if(kind==5)type='Планетарный бой';
+            028=str reward=rewardFn()+' кр.';if(kind==5)reward='-';
+            029=dword objective=0;dword goalStar=0;str destination='Не определено';
+            030=if(kind==5){goalStar=star;destination=StarName(star)+' / '+PlanetName(planet);}
+            031=else
+            032={
+            033=objective=targetFn();
+            034=if(objective)
+            035={
+            036=if(kind==0 || kind==2){goalStar=PlanetToStar(objective);if(goalStar)destination=StarName(goalStar)+' / '+PlanetName(objective);}
+            037=if(kind==1 || kind==4){goalStar=ShipStar(objective);if(goalStar)destination=StarName(goalStar)+' / '+ShipName(objective);}
+            038=if(kind==3){goalStar=objective;destination=StarName(goalStar);}
+            039=}
+            040=}
+            041=str row=StarName(star)+'|'+PlanetName(planet)+'|'+type+'|'+reward+'|'+destination+'|'+distance+' пк';
+            042=if(count==0){rows[0]=row;planets[0]=Id(planet);current[0]=(star==playerStar);targetStars[0]=goalStar;}
+            043=else{ArrayAdd(rows,row);ArrayAdd(planets,Id(planet));ArrayAdd(current,(star==playerStar));ArrayAdd(targetStars,goalStar);}
+            044=count=count+1;
+            045=}
+            046=if(unavailable)break;
+            047=}
+            048=for(int i=1;i<count;i=i+1)
+            049={
+            050=for(int j=i;j>0;j=j-1)
+            051={
+            052=str left=rows[j-1];str right=rows[j];
+            053=if(current[j-1]==current[j]){str leftName=GetParFromString(left,'|',0,1);str rightName=GetParFromString(right,'|',0,1);
+            054=if(leftName==rightName){leftName=GetParFromString(left,'|',1,1);rightName=GetParFromString(right,'|',1,1);}
+            055=if(min(leftName,rightName)==leftName)break;}else if(current[j-1]>current[j])break;
+            056=int leftPlanet=planets[j-1];rows[j-1]=right;rows[j]=left;planets[j-1]=planets[j];planets[j]=leftPlanet;int leftCurrent=current[j-1];current[j-1]=current[j];current[j]=leftCurrent;dword leftGoal=targetStars[j-1];targetStars[j-1]=targetStars[j];targetStars[j]=leftGoal;
+            057=}
+            058=}
+            059=if(count==0 || unavailable)
+            060={
+            061=rows[0]='-|-|Нет доступных заданий|-|-|-';planets[0]=0;targetStars[0]=0;
+            062=if(unavailable)rows[0]='-|-|Сканирование недоступно|-|Код '+initResult+'|-';
+            063=count=1;
+            064=}
+            065=ShipDeleteCustomShipInfo(Player(),'FHDFindQuestMenu');
+            066=int menu=ShipAddCustomShipInfo(Player(),'FHDFindQuestMenu','NoShow',0,0,0,'','','');
+            067=float scale=min(1.0,min((GetGameOptions('ResolutionX')-16)/1003.0,(GetGameOptions('ResolutionY')-16)/711.0));int pitch=max(27,round(32*scale));int capacity=min(12,max(1,round((round(620*scale)-106-round(114*scale))/pitch-0.4999)));int page=0;int pages=(count+capacity-1)/capacity;int keepOpen=1;
+            068=while(keepOpen)
+            069={
+            070=int visible=count-page*capacity;if(visible>capacity)visible=capacity;
+            071=str pageRows='';
+            072=for(int r=0;r<visible;r=r+1){if(r>0)pageRows=pageRows+'\n';pageRows=pageRows+rows[page*capacity+r];}
+            073=ShipCustomShipInfoData(Player(),menu,1,visible);
+            074=ShipCustomShipInfoData(Player(),menu,2,page);
+            075=ShipCustomShipInfoData(Player(),menu,3,pages);
+            076=ShipCustomShipInfoTextData(Player(),menu,1,pageRows);
+            077=ShipCustomShipInfoTextData(Player(),menu,2,'до 35 пк; доступно: '+(count-(planets[0]==0)));
+            078=int choice=OpenCustomForm('FHDFindQuestList');
+            079=if(choice==2 && page>0)page=page-1;
+            080=else if(choice==3 && page+1<pages)page=page+1;
+            081=else if(choice>=4 && choice<4+visible)
+            082={
+            083=int selected=planets[page*capacity+choice-4];
+            084=if(selected>0){dword goal=targetStars[page*capacity+choice-4];if(goal)ExecuteCodeFromString(GenerateCodeStringFromBlock('Script.FHDFindQuest.PlaceMark'),'star',goal);}
+            085=keepOpen=0;
+            086=}
+            087=else keepOpen=0;
+            088=}
+            089=ShipDeleteCustomShipInfo(Player(),menu);
+        }
+        PlaceMark ^{
+            00=if(!star)exit;
+            01=float x=CoordX(star)*100;
+            02=x=x/150;
+            03=x=x*768;
+            04=x=x/100;
+            05=float y=CoordY(star)*527;
+            06=y=y/100;
+            07=InterfacePos('Galaxy','FHDFindQuestMark',-25+x+CoordX(star)/5,-25+y,0);
+            08=InterfaceState('Galaxy','FHDFindQuestMark',1);
+            09=if(CurrentForm()!='Galaxy'){RunChildForm('Galaxy',2);ExecuteCodeFromString(GenerateCodeStringFromBlock('Script.FHDFindQuest.ClearMark'));}
+        }
+        SyncPos ^{
+            00=unknown syncFn=ImportedFunction('FHDFindQuestNative','SyncPos');
+            01=syncFn();
+        }
+    }
+}
+ShipInfo ^{
+    AddInfo ^{
+        CustomInfos ^{
+            FHDFindQuestMenu ^{
+                Description=Служебные данные открытой таблицы правительственных заданий
+                Icon=0
+                Name=Таблица правительственных заданий
+            }
+        }
+    }
+}
